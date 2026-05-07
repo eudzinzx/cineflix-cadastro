@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineFlix Login</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.9)),
+      url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      overflow:hidden;
+    }
+
+    .overlay{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:radial-gradient(circle,transparent 20%,rgba(0,0,0,0.9));
+    }
+
+    .login-box{
+      position:relative;
+      width:420px;
+      padding:45px;
+      background:rgba(15,15,15,0.88);
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      box-shadow:
+      0 0 30px rgba(255,0,0,0.3),
+      0 0 80px rgba(0,0,0,0.8);
+      z-index:1;
+      animation:show 1s ease;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    @keyframes show{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .logo h1{
+      font-size:3rem;
+      color:#ff0000;
+      letter-spacing:3px;
+      text-shadow:0 0 20px rgba(255,0,0,0.8);
+    }
+
+    .logo p{
+      color:#bbb;
+      margin-top:8px;
+      font-size:0.95rem;
+    }
+
+    .input-group{
+      margin-bottom:22px;
+    }
+
+    .input-group label{
+      display:block;
+      color:#fff;
+      margin-bottom:8px;
+      font-weight:bold;
+      font-size:0.95rem;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:#1f1f1f;
+      color:white;
+      font-size:1rem;
+      outline:none;
+      transition:0.3s;
+      border:1px solid transparent;
+    }
+
+    .input-group input::placeholder{
+      color:#888;
+    }
+
+    .input-group input:focus{
+      border:1px solid #ff0000;
+      box-shadow:0 0 15px rgba(255,0,0,0.7);
+      transform:scale(1.02);
+    }
+
+    .btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(90deg,#ff0000,#b30000);
+      color:white;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      letter-spacing:1px;
+      margin-top:10px;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 20px rgba(255,0,0,0.8);
+    }
+
+    .extra{
+      margin-top:20px;
+      text-align:center;
+      color:#999;
+      font-size:0.9rem;
+    }
+
+    .extra a{
+      color:#ff0000;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .extra a:hover{
+      text-decoration:underline;
+    }
+
+    .movie-icons{
+      position:absolute;
+      top:-20px;
+      right:-20px;
+      font-size:5rem;
+      opacity:0.06;
+      transform:rotate(-15deg);
+    }
+
+    @media(max-width:500px){
+      .login-box{
+        width:92%;
+        padding:30px;
+      }
+
+      .logo h1{
+        font-size:2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="login-box">
+
+    <div class="movie-icons">🎬</div>
+
+    <div class="logo">
+      <h1>CINEFLIX</h1>
+      <p>Entre e aproveite os melhores filmes</p>
+    </div>
+
+    <form>
+
+      <div class="input-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Digite seu nome completo" required>
+      </div>
+
+      <div class="input-group">
+        <label>CPF</label>
+        <input type="text" placeholder="000.000.000-00" required>
+      </div>
+
+      <div class="input-group">
+        <label>Data de nascimento</label>
+        <input type="date" required>
+      </div>
+
+      <div class="input-group">
+        <label>Telefone</label>
+        <input type="tel" placeholder="(61) 99999-9999" required>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="seuemail@email.com" required>
+      </div>
+
+      <button class="btn" type="submit">
+        🍿 Entrar no Cinema
+      </button>
+
+    </form>
+
+    <div class="extra">
+      Já possui conta? <a href="#">Fazer login</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
